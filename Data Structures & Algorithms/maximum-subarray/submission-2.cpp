@@ -1,0 +1,32 @@
+class Solution {
+   public:
+    int maxSubArray(vector<int>& nums) {
+        int n = nums.size();
+        int maxSum = INT_MIN;
+        int sum = 0;
+
+        // for (int i = 0; i < n; i++) {
+        //     int sum = 0;
+        //     for (int j = i; j < n; j++) {
+        //         sum += nums[j];
+        //         maxSum = max(maxSum, sum);
+        //     }
+        // }
+
+
+        // Kedans algorithm
+        for (int i = 0; i < n; i++) {
+            sum = sum + nums[i];
+            maxSum = max(sum, maxSum);
+
+            // What we are doing here is whenever the total sum is less then zero
+            // then we are setting sum to zero which means we are restarting the sum
+            // and taking the new element as a new subarray
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+
+        return maxSum;
+    }
+};
